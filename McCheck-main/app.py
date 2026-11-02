@@ -198,6 +198,23 @@ PROXIES = [
     ("198.23.243.226", "6361", "nwjtmabu", "5j1948uorumx", "http"),
     ("38.154.185.97", "6370", "nwjtmabu", "5j1948uorumx", "http"),
     ("191.96.254.138", "6185", "nwjtmabu", "5j1948uorumx", "http"),
+     # acc 7 (new nova)
+    ("45.38.107.97", "6014", "ghaqpbkg", "bfh2kw7ncypz", "http"),
+    ("198.23.243.226", "6361", "ghaqpbkg", "bfh2kw7ncypz", "http"),
+    ("38.154.185.97", "6370", "ghaqpbkg", "bfh2kw7ncypz", "http"),
+    ("191.96.254.138", "6185", "ghaqpbkg", "bfh2kw7ncypz", "http"),
+    ("198.46.161.42", "5092", "ghaqpbkg", "bfh2kw7ncypz", "http"),
+    ("104.164.49.38", "7693", "ghaqpbkg", "bfh2kw7ncypz", "http"),
+    ("23.26.71.145", "5628", "ghaqpbkg", "bfh2kw7ncypz", "http"),
+
+    # acc 8 (hadi acc)
+    ("45.38.107.97", "6014", "yszhuvwj", "8036ri255adr", "http"),
+    ("198.23.243.226", "6361", "yszhuvwj", "8036ri255adr", "http"),
+    ("38.154.185.97", "6370", "yszhuvwj", "8036ri255adr", "http"),
+    ("191.96.254.138", "6185", "yszhuvwj", "8036ri255adr", "http"),
+    ("198.46.161.42", "5092", "yszhuvwj", "8036ri255adr", "http"),
+    ("104.164.49.38", "7693", "yszhuvwj", "8036ri255adr", "http"),
+    ("23.26.71.145", "5628", "yszhuvwj", "8036ri255adr", "http"),
 
 ]
 _proxy_index = [0]
