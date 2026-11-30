@@ -150,4 +150,8 @@ html body .content .detail-grid + .card, html body .content .detail-grid ~ .card
   html body .content .results-top { flex-wrap: wrap; }
   html body .content .stats { grid-template-columns: 1fr 1fr !important; }
   html body .content .detail-grid { grid-template-columns: 1fr; }
+  html body .content :is(.scan-controls-motus, .scan-controls-restart) { grid-template-columns: 1fr 1fr !important; }
+  html body .content :is(.scan-controls-motus, .scan-controls-restart) > div:empty { display: none; }
+  html body .content :is(.scan-controls-motus, .scan-controls-restart) .field:only-of-type, html body .content .scan-controls-restart .field { grid-column: 1 / -1; }
+  html body .content .top-actions { justify-content: flex-start; }
 }
