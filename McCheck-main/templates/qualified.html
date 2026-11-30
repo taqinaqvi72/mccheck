@@ -1,663 +1,108 @@
 {% extends "base.html" %}
 {% block title %}Qualified Carriers{% endblock %}
 
+
 {% block extra_style %}
 <style>
-/* =========================================================
-   QUALIFIED CARRIERS — MC SCOUT STYLE
-   ========================================================= */
-
-.qualified-page {
-  width: 100%;
-  max-width: 100%;
-}
-
-/* ---------- HERO ---------- */
-
-.qualified-hero {
-  height: 235px;
-  position: relative;
-  padding: 27px 36px 0;
-  overflow: hidden;
-  border-radius: 15px;
-  margin-bottom: 22px;
-  border: 1px solid var(--border);
-
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(255,255,255,.75) 0%,
-      rgba(255,255,255,.55) 22%,
-      rgba(255,255,255,.20) 58%,
-      rgba(255,255,255,.0) 100%
-    ),
-    url("/static/qualified_light.webp");
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center 54%;
-}
-
-html[data-theme="dark"] .qualified-hero {
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(9,14,21,.80) 0%,
-      rgba(9,14,21,.55) 25%,
-      rgba(9,14,21,.22) 62%,
-      rgba(9,14,21,.0) 100%
-    ),
-    url("/static/qualified_dark.webp");
-  background-position: center 54%;
-}
-
-.qualified-hero-content {
-  position: relative;
-  z-index: 3;
-}
-
-.qualified-hero h1 {
-  margin: 0;
-  color: #172235;
-  font-size: 30px;
-  line-height: 1.1;
-  font-weight: 800;
-  letter-spacing: -.7px;
-}
-
-html[data-theme="dark"] .qualified-hero h1 {
-  color: #fff;
-}
-
-.qualified-hero p {
-  margin: 10px 0 0;
-  color: #59677d;
-  font-size: 14px;
-}
-
-html[data-theme="dark"] .qualified-hero p {
-  color: #bac3cf;
-}
-
-.muted-small {
-  font-size: 13px;
-  font-family: var(--mono);
-  color: var(--muted);
-  font-weight: 500;
-  margin-left: 5px;
-}
-
-
-/* ---------- MAIN CARD ---------- */
-
-.qualified-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  box-shadow: 0 4px 16px rgba(20, 30, 50, 0.045);
-  overflow: hidden;
-}
-
-
-/* ---------- FILTER AREA ---------- */
-
-.filters-area {
-  padding: 18px 20px;
-  border-bottom: 1px solid var(--border);
-  background: var(--panel);
-}
-
-.filters-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin: 0;
-}
-
-.filter-input,
-.filter-select {
-  height: 40px;
-  box-sizing: border-box;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: var(--panel);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 12.5px;
-  outline: none;
-  transition: .18s ease;
-}
-
-.filter-input {
-  width: 285px;
-  padding: 0 13px;
-}
-
-.filter-select {
-  min-width: 155px;
-  padding: 0 32px 0 12px;
-}
-
-.filter-input::placeholder {
-  color: var(--muted);
-}
-
-.filter-input:focus,
-.filter-select:focus {
-  border-color: var(--accent-blue);
-  box-shadow: 0 0 0 3px rgba(45, 105, 230, .08);
-}
-
-
-/* ---------- RESULTS HEADER ---------- */
-
-.results-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 17px 20px 13px;
-}
-
-.results-title {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--text);
-}
-
-.results-count {
-  color: var(--general);
-  font-size: 12px;
-  font-weight: 600;
-  margin-left: 5px;
-}
-
-.results-info {
-  color: var(--muted);
-  font-size: 11.5px;
-}
-
-
-/* ---------- TABLE ---------- */
-
-.results-table-wrap {
-  width: 100%;
-  overflow-x: auto;
-}
-
-.qualified-table {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: auto;
-}
-
-.qualified-table thead th {
-  height: 42px;
-  padding: 0 14px;
-  background: var(--panel-2-solid);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-
-  color: var(--muted);
-  font-size: 10.5px;
-  font-weight: 700;
-  text-align: left;
-  text-transform: uppercase;
-  letter-spacing: .35px;
-  white-space: nowrap;
-}
-
-.qualified-table tbody td {
-  padding: 14px;
-  border-bottom: 1px solid var(--border);
-  color: var(--text);
-  font-size: 12.5px;
-  vertical-align: middle;
-}
-
-.qualified-table tbody tr:last-child td {
-  border-bottom: none;
-}
-
-.qualified-table tbody tr {
-  transition: background .15s ease;
-}
-
-.qualified-table tbody tr:hover {
-  background: var(--panel-2-solid);
-}
-
-
-/* ---------- MC ---------- */
-
-.mc-cell {
-  font-family: var(--mono);
-  font-size: 11.5px !important;
-  font-weight: 600;
-  color: var(--text) !important;
-  white-space: nowrap;
-}
-
-
-/* ---------- NAME ---------- */
-
-.carrier-name {
-  font-weight: 600;
-  color: var(--text);
-  min-width: 180px;
-}
-
-
-/* ---------- STAR ---------- */
-
-.fav-star {
-  width: 30px;
-  height: 30px;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 7px;
-  cursor: pointer;
-
-  color: var(--muted);
-  font-size: 17px;
-
-  transition: .16s ease;
-}
-
-.fav-star:hover {
-  background: var(--panel-2-solid);
-  color: var(--general);
-}
-
-.fav-star.active {
-  color: var(--general);
-}
-
-
-/* ---------- BADGES ---------- */
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  min-height: 23px;
-  padding: 3px 8px;
-
-  border-radius: 6px;
-
-  font-size: 10.5px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.badge.fresh {
-  color: #087f55;
-  background: rgba(12, 174, 107, .10);
-  border: 1px solid rgba(12, 174, 107, .18);
-}
-
-.badge.reefer {
-  color: #1769d1;
-  background: rgba(35, 110, 225, .10);
-  border: 1px solid rgba(35, 110, 225, .18);
-}
-
-.badge.general {
-  color: #d85a00;
-  background: rgba(255, 103, 0, .10);
-  border: 1px solid rgba(255, 103, 0, .18);
-}
-
-.badge.neutral {
-  color: var(--muted);
-  background: var(--panel-2-solid);
-  border: 1px solid var(--border);
-}
-
-
-/* ---------- ACTIONS ---------- */
-
-.action-buttons {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-}
-
-.action-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  height: 28px;
-  padding: 0 9px;
-
-  border: 1px solid var(--border);
-  border-radius: 7px;
-
-  background: var(--panel);
-  color: var(--text);
-
-  cursor: pointer;
-  font-size: 10.5px;
-  font-weight: 600;
-
-  transition: .16s ease;
-}
-
-.action-icon:hover {
-  border-color: var(--accent-blue);
-  color: var(--accent-blue);
-  background: var(--panel-2-solid);
-}
-
-
-/* ---------- CALL STATUS BUTTONS (green / yellow / red) ---------- */
-
-.status-buttons {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  white-space: nowrap;
-}
-
-.status-btn {
-  width: 26px;
-  height: 26px;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 7px;
-  cursor: pointer;
-
-  border: 1.5px solid transparent;
-  background: var(--panel-2-solid);
-
-  font-size: 13px;
-  line-height: 1;
-
-  opacity: .45;
-
-  transition: .15s ease;
-}
-
-.status-btn:hover {
-  opacity: .85;
-  transform: translateY(-1px);
-}
-
-.status-btn.green {
-  color: #0ca86b;
-}
-
-.status-btn.yellow {
-  color: #d0a000;
-}
-
-.status-btn.red {
-  color: #dc2626;
-}
-
-.status-btn.green.active {
-  opacity: 1;
-  background: rgba(12, 174, 107, .14);
-  border-color: rgba(12, 174, 107, .45);
-}
-
-.status-btn.yellow.active {
-  opacity: 1;
-  background: rgba(217, 168, 0, .14);
-  border-color: rgba(217, 168, 0, .45);
-}
-
-.status-btn.red.active {
-  opacity: 1;
-  background: rgba(220, 38, 38, .14);
-  border-color: rgba(220, 38, 38, .45);
-}
-
-
-/* ---------- EMPTY STATE ---------- */
-
-.empty-state {
-  min-height: 260px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-  padding: 35px;
-  text-align: center;
-
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.empty-icon {
-  width: 48px;
-  height: 48px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  margin-bottom: 12px;
-
-  border: 2px solid var(--general);
-  border-radius: 12px;
-
-  color: var(--general);
-  font-size: 21px;
-}
-
-.empty-title {
-  color: var(--text);
-  font-weight: 700;
-  margin-bottom: 5px;
-}
-
-
-/* ---------- FOOTER ---------- */
-
-.qualified-footer-note {
-  margin-top: 15px;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-
-/* ---------- RESPONSIVE ---------- */
-
-@media (max-width: 1100px) {
-
-  .filter-input {
-    width: 240px;
-  }
-
-  .filter-select {
-    min-width: 135px;
-  }
-
-  .qualified-table thead th,
-  .qualified-table tbody td {
-    padding-left: 10px;
-    padding-right: 10px;
-  }
-}
-
-
-@media (max-width: 800px) {
-
-  .qualified-hero {
-    height: 200px;
-    padding: 25px 20px;
-  }
-
-  .qualified-page .page-header h1,
-  .qualified-hero h1 {
-    font-size: 23px;
-  }
-
-  .filters-row {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .filter-input,
-  .filter-select {
-    width: 100%;
-  }
-
-  .results-top {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  .qualified-table {
-    min-width: 1050px;
-  }
-}
+/* =====================================================
+   QUALIFIED CARRIERS (MC Check design system)
+   ===================================================== */
+.qualified-page { display: flex; flex-direction: column; gap: var(--space-5); }
+
+.qualified-card { padding: 0; overflow: hidden; }
+.filters-area { padding: 22px 24px; border-bottom: 1px solid var(--line); }
+.filters-row { display: grid; grid-template-columns: minmax(240px, 1.6fr) repeat(4, minmax(150px, 1fr)); gap: 10px; }
+.results-top { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px 14px; }
+.results-title { font-size: 17px; line-height: 24px; font-weight: 500; letter-spacing: -.015em; }
+.results-count { margin-left: 10px; font-size: 12.5px; color: var(--ink-muted); }
+.results-table-wrap { overflow: auto; border-top: 1px solid var(--line); }
+
+/* save star → squircle toggle */
+.fav-star { width: 32px; height: 32px; display: inline-grid; place-items: center; border-radius: 11px; corner-shape: superellipse(1.8); color: var(--ink-faint); font-size: 15px; line-height: 1; cursor: pointer; transition: background .15s, color .15s, transform .2s; }
+.fav-star:hover { background: var(--tile-fill); color: var(--ink); }
+.fav-star.active { color: #e8a400; background: #fff6d6; }
+[data-theme="dark"] .fav-star.active { color: #ffcf4a; background: #3a2f10; }
+
+/* call status: three dots in a pill */
+.status-buttons { display: inline-flex; gap: 4px; padding: 3px; border-radius: var(--radius-pill); background: var(--bg-subtle); }
+.status-btn { position: relative; width: 26px; height: 26px; border-radius: 50%; display: inline-block; font-size: 0; line-height: 0; vertical-align: middle; cursor: pointer; transition: background .15s, transform .2s; }
+.status-btn::before { content: ""; position: absolute; left: 8.5px; top: 8.5px; width: 9px; height: 9px; border-radius: 50%; background: currentColor; opacity: .35; transition: opacity .15s, transform .2s; }
+.status-btn:hover::before { opacity: .8; }
+.status-btn.green { color: var(--green); }
+.status-btn.yellow { color: #e8a400; }
+.status-btn.red { color: var(--red); }
+.status-btn.active { background: var(--bg-card); box-shadow: 0 1px 3px rgba(17,17,19,.12); }
+.status-btn.active::before { opacity: 1; transform: scale(1.15); }
+
+/* row actions */
+.action-buttons { display: flex; gap: 6px; }
+.action-icon { font: inherit; display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: var(--radius-pill); border: 1.5px solid var(--card-stroke); background: var(--tile-fill); color: var(--ink); font-size: 12.5px; font-weight: 500; cursor: pointer; transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s; box-shadow: 0 1px 2px rgba(17,17,19,.05); }
+.action-icon:hover { transform: translateY(-1px); box-shadow: var(--shadow-lift); }
+.action-icon:first-child { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+
+@media (max-width: 1200px) { .filters-row { grid-template-columns: 1fr 1fr; } .filters-row .filter-input { grid-column: 1 / -1; } }
 </style>
 {% endblock %}
 
-
 {% block content %}
-
 <div class="qualified-page">
 
-  <!-- ===================================================
-       HERO
-       =================================================== -->
-
-  <section class="qualified-hero">
-
-    <div class="qualified-hero-content">
-
-      <h1>
-        Qualified Carriers
-        <span class="muted-small" id="qCount"></span>
-      </h1>
-
-      <p>
-        Carriers from your most recent scan that matched your criteria.
-      </p>
-
+  <!-- HERO -->
+  <section class="page-hero mc-enter">
+    <!-- header image goes here when ready: <div class="page-hero-img" style="background-image:url(...)"></div> -->
+    <div class="page-hero-text">
+      <span class="mc-eyebrow is-chip">Latest scan · matches your filters</span>
+      <h1>Your <span class="mc-serif">qualified</span> carriers</h1>
+      <p>Carriers from your most recent scan that matched your criteria. Call, save or add a note right from the list.</p>
     </div>
-
+    <div class="page-hero-side"><span class="hero-count" id="qCount"></span></div>
   </section>
 
-
-  <!-- MAIN QUALIFIED CARD -->
-  <div class="qualified-card">
-
-    <!-- FILTERS -->
+  <!-- MAIN CARD -->
+  <section class="mc-card qualified-card mc-enter" style="animation-delay:.08s">
     <div class="filters-area">
-
       <div class="filters-row">
-
-        <input
-          type="text"
-          id="searchInput"
-          class="filter-input"
-          placeholder="Search by MC, name, city, state, phone…"
-          oninput="render()"
-        >
-
-        <select
-          id="cargoFilter"
-          class="filter-select"
-          onchange="render()"
-        >
-          <option value="">All Cargo Types</option>
+        <input type="text" id="searchInput" class="filter-input" placeholder="Search by MC, name, city, state, phone…" oninput="render()">
+        <select id="cargoFilter" class="filter-select" onchange="render()">
+          <option value="">All cargo types</option>
           <option value="fresh">Fresh</option>
           <option value="reefer">Reefer</option>
-          <option value="general">General Freight</option>
+          <option value="general">General freight</option>
         </select>
-
-        <select
-          id="stateFilter"
-          class="filter-select"
-          onchange="render()"
-        >
-          <option value="">All States</option>
+        <select id="stateFilter" class="filter-select" onchange="render()">
+          <option value="">All states</option>
         </select>
-
-        <select
-          id="puFilter"
-          class="filter-select"
-          onchange="render()"
-        >
-          <option value="">Any Power Units</option>
-          <option value="1">1 Power Unit</option>
-          <option value="2">2 Power Units</option>
-          <option value="3">3 Power Units</option>
-          <option value="4">4 Power Units</option>
-          <option value="5">5 Power Units</option>
+        <select id="puFilter" class="filter-select" onchange="render()">
+          <option value="">Any power units</option>
+          <option value="1">1 power unit</option>
+          <option value="2">2 power units</option>
+          <option value="3">3 power units</option>
+          <option value="4">4 power units</option>
+          <option value="5">5 power units</option>
         </select>
-
-        <select
-          id="statusFilter"
-          class="filter-select"
-          onchange="render()"
-        >
-          <option value="">Any Call Status</option>
-          <option value="green">🟢 Good Response</option>
-          <option value="yellow">🟡 No Answer</option>
-          <option value="red">🔴 Not Interested</option>
-          <option value="none">No Status Yet</option>
+        <select id="statusFilter" class="filter-select" onchange="render()">
+          <option value="">Any call status</option>
+          <option value="green">Good response</option>
+          <option value="yellow">No answer</option>
+          <option value="red">Not interested</option>
+          <option value="none">No status yet</option>
         </select>
-
       </div>
-
     </div>
 
-
-    <!-- RESULTS HEADER -->
     <div class="results-top">
-
-      <div>
-        <span class="results-title">Qualified Results</span>
-        <span class="results-count" id="resultLabel"></span>
-      </div>
-
-    
+      <div><span class="results-title">Qualified results</span><span class="results-count" id="resultLabel"></span></div>
     </div>
 
-
-    <!-- RESULTS -->
     <div id="resultsWrap">
-
       <div class="empty-state">
-
         <div class="empty-icon">✓</div>
-
-        <div class="empty-title">
-          No qualified carriers yet
-        </div>
-
-        <div>
-          Run a scan from the Dashboard to see qualified carriers here.
-        </div>
-
+        <div class="empty-title">No qualified carriers yet</div>
+        <div>Run a scan from the Dashboard to see qualified carriers here.</div>
       </div>
-
     </div>
-
-  </div>
-
-
-
-
-
+  </section>
 </div>
-
 {% endblock %}
 
 
@@ -1067,7 +512,7 @@ function render() {
   /* COUNT */
 
   document.getElementById('qCount').textContent =
-    `(${rows.length})`;
+    `${rows.length} carriers`;
 
   document.getElementById('resultLabel').textContent =
     `${rows.length} carrier${rows.length === 1 ? '' : 's'}`;
@@ -1107,7 +552,7 @@ function render() {
 
     <div class="results-table-wrap">
 
-      <table class="qualified-table">
+      <table class="qualified-table data-table">
 
         <thead>
 
