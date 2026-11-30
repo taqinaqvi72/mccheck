@@ -48,14 +48,13 @@
 <div class="qualified-page">
 
   <!-- HERO -->
-  <section class="page-hero mc-enter">
-    <!-- header image goes here when ready: <div class="page-hero-img" style="background-image:url(...)"></div> -->
+  <section class="page-hero has-img mc-enter">
+    <div class="page-hero-img" style="background-image:url('{{ url_for('static', filename='hero/truck-wide.webp') }}')"></div>
     <div class="page-hero-text">
-      <span class="mc-eyebrow is-chip">Latest scan · matches your filters</span>
+      <div class="page-hero-meta"><span class="mc-eyebrow is-chip">Latest scan · matches your filters</span><span class="hero-count" id="qCount"></span></div>
       <h1>Your <span class="mc-serif">qualified</span> carriers</h1>
       <p>Carriers from your most recent scan that matched your criteria. Call, save or add a note right from the list.</p>
     </div>
-    <div class="page-hero-side"><span class="hero-count" id="qCount"></span></div>
   </section>
 
   <!-- MAIN CARD -->
