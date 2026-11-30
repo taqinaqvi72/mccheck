@@ -425,21 +425,12 @@ input[type="checkbox"] {
        HERO
        =================================================== -->
 
-  <section class="saved-hero">
-
-    <div class="saved-hero-content">
-
-      <h1>
-        Saved MCs
-        <span class="muted-small" id="sCount"></span>
-      </h1>
-
-      <p>
-        Carriers you've bookmarked for follow-up.
-      </p>
-
+  <section class="page-hero mc-enter">
+    <div class="page-hero-text">
+      <div class="page-hero-meta"><span class="mc-eyebrow is-chip">Bookmarked for follow-up</span><span class="hero-count" id="sCount"></span></div>
+      <h1>Your <span class="mc-serif">saved</span> carriers</h1>
+      <p>Carriers you've bookmarked for follow-up. Export them or clean up the list in one go.</p>
     </div>
-
   </section>
 
 
@@ -552,7 +543,7 @@ function render() {
 
 
   document.getElementById('sCount').textContent =
-    `(${savedList.length})`;
+    `${savedList.length} saved`;
 
   document.getElementById('resultLabel').textContent =
     `${rows.length} carrier${rows.length === 1 ? '' : 's'}`;

@@ -106,6 +106,13 @@ html[data-theme="dark"] .log-scroll td { color: #c7d0db; }
 {% block content %}
 <div class="dashboard">
   <div class="dashboard-body">
+    <section class="page-hero mc-enter">
+      <div class="page-hero-text">
+        <div class="page-hero-meta"><span class="mc-eyebrow is-chip">Motus AuthHist</span></div>
+        <h1>Motus <span class="mc-serif">search</span></h1>
+        <p>Pull newly granted authorities for a date range and qualify each one.</p>
+      </div>
+    </section>
 
     <div class="top-actions">
       <a href="{{ url_for('motus_qualified_page') }}" class="d-btn" style="text-decoration:none; display:inline-flex; align-items:center;">

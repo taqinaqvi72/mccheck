@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MC Check — {% block title %}Dashboard{% endblock %}</title>
+  <title>Carrierly — {% block title %}Dashboard{% endblock %}</title>
 
   <!-- theme + sidebar state before paint, so there is no flash -->
   <script>
@@ -161,6 +161,7 @@
 
   {% block extra_style %}{% endblock %}
   {% block preload_images %}{% endblock %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/mc-skin.css') }}">
 </head>
 
 <body>
@@ -170,7 +171,7 @@
   <aside class="sidebar" id="sidebar">
     <a class="sb-brand" href="{{ url_for('dashboard') }}">
       <span class="sb-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>
-      <span class="sb-brand-t">MC Check</span>
+      <span class="sb-brand-t">Carrierly</span>
     </a>
 
     <nav class="sb-nav">
@@ -234,7 +235,7 @@
     </main>
 
     <footer class="site-footer">
-      <span>© 2026 MC Check · Trusted by dispatchers nationwide</span>
+      <span>© 2026 Carrierly · Trusted by dispatchers nationwide</span>
       <span>
         <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
         <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
