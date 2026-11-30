@@ -111,7 +111,7 @@
        ===================================================== */
     .main-area { margin-left: 96px; min-height: 100vh; display: flex; flex-direction: column; transition: margin-left .45s cubic-bezier(.2,.8,.2,1); }
     .rail-open .main-area { margin-left: 262px; }
-    .topbar { display: flex; align-items: center; gap: 12px; padding: 22px 26px 0 0; }
+    .topbar { position: relative; z-index: 40; display: flex; align-items: center; gap: 12px; padding: 22px 26px 0 0; }
     .tb-left { display: flex; align-items: center; gap: 12px; margin-right: auto; }
     .tb-vpn { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: var(--radius-pill); background: var(--green-soft); color: var(--green-ink); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; }
     .tb-vpn .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: mc-pulse 1.6s ease-in-out infinite; }
