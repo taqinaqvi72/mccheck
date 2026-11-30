@@ -110,6 +110,13 @@ html[data-theme="dark"] .log-scroll td { color: #c7d0db; }
 {% block content %}
 <div class="dashboard">
   <div class="dashboard-body">
+    <section class="page-hero mc-enter">
+      <div class="page-hero-text">
+        <div class="page-hero-meta"><span class="mc-eyebrow is-chip">FMCSA register</span></div>
+        <h1>Motus <span class="mc-serif">register</span></h1>
+        <p>Scan the FMCSA register for newly authorized carriers.</p>
+      </div>
+    </section>
 
     <div class="top-actions">
       <a href="{{ url_for('motus_register_qualified_page') }}" class="d-btn" style="text-decoration:none; display:inline-flex; align-items:center;">

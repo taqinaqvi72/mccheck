@@ -336,20 +336,12 @@ html[data-theme="dark"] .reports-hero {
        HERO
        =================================================== -->
 
-  <section class="reports-hero">
-
-    <div class="reports-hero-content">
-
-      <h1>
-        Reports
-      </h1>
-
-      <p>
-        Analytics across all your scans.
-      </p>
-
+  <section class="page-hero mc-enter">
+    <div class="page-hero-text">
+      <div class="page-hero-meta"><span class="mc-eyebrow is-chip">Analytics</span></div>
+      <h1>Your <span class="mc-serif">reports</span></h1>
+      <p>Analytics across all your scans.</p>
     </div>
-
   </section>
 
 
@@ -451,7 +443,7 @@ html[data-theme="dark"] .reports-hero {
       </div>
 
       <button class="d-btn" onclick="exportReport()">
-        ↓ &nbsp; Export Report (CSV)
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Export report (CSV)
       </button>
 
     </div>
@@ -534,9 +526,9 @@ async function load() {
   const maxCargo = Math.max(cargoTotals.fresh, cargoTotals.reefer, cargoTotals.general, 1);
 
   document.getElementById('cargoBars').innerHTML =
-    bar('🟢 Fresh', cargoTotals.fresh, maxCargo, 'var(--fresh)') +
-    bar('🔵 Reefer', cargoTotals.reefer, maxCargo, 'var(--reefer)') +
-    bar('🟠 General Freight', cargoTotals.general, maxCargo, 'var(--general)');
+    bar('<i class="mc-dot-i" style="background:var(--fresh)"></i>Fresh', cargoTotals.fresh, maxCargo, 'var(--fresh)') +
+    bar('<i class="mc-dot-i" style="background:var(--reefer)"></i>Reefer', cargoTotals.reefer, maxCargo, 'var(--reefer)') +
+    bar('<i class="mc-dot-i" style="background:var(--general)"></i>General freight', cargoTotals.general, maxCargo, 'var(--general)');
 
 
   const stateEntries = Object.entries(stateTotals)

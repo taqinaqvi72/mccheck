@@ -301,20 +301,12 @@ html[data-theme="dark"] .history-hero {
        HERO
        =================================================== -->
 
-  <section class="history-hero">
-
-    <div class="history-hero-content">
-
-      <h1>
-        Scan History
-      </h1>
-
-      <p>
-        Your past scans, with results and duration.
-      </p>
-
+  <section class="page-hero mc-enter">
+    <div class="page-hero-text">
+      <div class="page-hero-meta"><span class="mc-eyebrow is-chip">Every scan you ran</span></div>
+      <h1>Scan <span class="mc-serif">history</span></h1>
+      <p>Your past scans, with results and duration.</p>
     </div>
-
   </section>
 
 
@@ -341,7 +333,7 @@ html[data-theme="dark"] .history-hero {
 
       <div class="empty-state">
 
-        <div class="empty-icon">🕘</div>
+        <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
 
         <div class="empty-title">
           No scans yet
@@ -389,7 +381,7 @@ async function load() {
     wrap.innerHTML = `
       <div class="empty-state">
 
-        <div class="empty-icon">🕘</div>
+        <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
 
         <div class="empty-title">
           No scans yet

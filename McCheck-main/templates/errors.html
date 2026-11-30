@@ -316,20 +316,12 @@ html[data-theme="dark"] .error-hero {
        HERO
        =================================================== -->
 
-  <section class="error-hero">
-
-    <div class="error-hero-content">
-
-      <h1>
-        Error MCs
-      </h1>
-
-      <p>
-        MCs that failed to load during your last scan — manually verify these on FMCSA SAFER.
-      </p>
-
+  <section class="page-hero mc-enter">
+    <div class="page-hero-text">
+      <div class="page-hero-meta"><span class="mc-eyebrow is-chip">Needs a manual check</span></div>
+      <h1>Error <span class="mc-serif">MCs</span></h1>
+      <p>MCs that failed to load during your last scan. Verify these manually on FMCSA SAFER.</p>
     </div>
-
   </section>
 
 
@@ -350,11 +342,11 @@ html[data-theme="dark"] .error-hero {
       >
 
       <button class="d-btn" onclick="exportCsv()">
-        ↓ &nbsp; Export CSV
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Export CSV
       </button>
 
       <button class="d-btn" onclick="copyAll()">
-        📄 &nbsp; Copy All MCs
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>Copy all MCs
       </button>
 
       <span class="count-label" id="countLabel"></span>
@@ -365,7 +357,7 @@ html[data-theme="dark"] .error-hero {
 
       <div class="empty-state">
 
-        <div class="empty-icon">⚠️</div>
+        <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></div>
 
         <div class="empty-title">
           No error MCs
@@ -389,7 +381,7 @@ html[data-theme="dark"] .error-hero {
   <div class="help-card">
 
     <div class="help-title">
-      ⚠️ How to manually check these
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg> How to manually check these
     </div>
 
     <p class="help-text">
@@ -442,7 +434,7 @@ function render() {
     wrap.innerHTML = `
       <div class="empty-state">
 
-        <div class="empty-icon">⚠️</div>
+        <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></div>
 
         <div class="empty-title">
           No error MCs found

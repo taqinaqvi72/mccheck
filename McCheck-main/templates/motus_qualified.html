@@ -41,6 +41,13 @@ html[data-theme="dark"] .log-scroll td { color: #c7d0db; }
 {% block content %}
 <div class="dashboard">
   <div class="dashboard-body">
+    <section class="page-hero mc-enter">
+      <div class="page-hero-text">
+        <div class="page-hero-meta"><span class="mc-eyebrow is-chip">Motus results</span></div>
+        <h1>Motus <span class="mc-serif">qualified</span></h1>
+        <p>Carriers from your Motus search that passed qualification.</p>
+      </div>
+    </section>
 
     <div class="d-card">
       <div class="card-title-row">
@@ -50,7 +57,7 @@ html[data-theme="dark"] .log-scroll td { color: #c7d0db; }
             ← Back to Motus Search
           </a>
           <button class="d-btn d-btn-primary" onclick="downloadMotusCsv()">
-            ↓ Download CSV
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download CSV
           </button>
         </div>
       </div>

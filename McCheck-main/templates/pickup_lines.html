@@ -218,20 +218,12 @@ html[data-theme="dark"] .pickup-hero {
        HERO
        =================================================== -->
 
-  <section class="pickup-hero">
-
-    <div class="pickup-hero-content">
-
-      <h1>
-        Smart Pickup Lines
-      </h1>
-
-      <p>
-        Natural call-opening lines, aware of day, time, and cargo type.
-      </p>
-
+  <section class="page-hero mc-enter">
+    <div class="page-hero-text">
+      <div class="page-hero-meta"><span class="mc-eyebrow is-chip">Call openers</span></div>
+      <h1>Smart <span class="mc-serif">pickup</span> lines</h1>
+      <p>Natural call-opening lines, aware of day, time and cargo type.</p>
     </div>
-
   </section>
 
 
@@ -248,13 +240,13 @@ html[data-theme="dark"] .pickup-hero {
     <div class="cat-grid" id="catGrid"></div>
 
     <div class="line-display" id="lineDisplay">
-      💬 Loading…
+      Loading…
     </div>
 
     <div class="line-actions">
 
       <button class="d-btn" onclick="copyLine()">
-        📄 &nbsp; Copy Line
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>Copy line
       </button>
 
       <button class="d-btn d-btn-primary" onclick="newLine()">
@@ -331,7 +323,7 @@ function newLine() {
   currentLine = getSmartPickupLine(activeCat);
 
   document.getElementById('lineDisplay').textContent =
-    '💬 ' + currentLine;
+    currentLine;
 }
 
 
