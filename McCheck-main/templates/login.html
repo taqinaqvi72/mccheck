@@ -596,6 +596,10 @@ loginForm.addEventListener('submit', function () {
   button.style.pointerEvents = 'none';
 });
 
+/* landing page links: /login#signup opens the sign-up pane, #forgot the reset pane */
+if (location.hash === '#signup') setTimeout(() => switchPane('signup'), 350);
+if (location.hash === '#forgot') setTimeout(() => switchPane('forgot'), 350);
+
 /* server-side login error: shake once on load */
 if (document.getElementById('serverError')) setTimeout(shake, 450);
 
