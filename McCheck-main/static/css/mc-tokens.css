@@ -1,0 +1,116 @@
+/* MC Check design tokens — generated from the design system tokens.json. Do not edit by hand. */
+@font-face { font-family: 'Inter'; src: url('../fonts/Inter-Variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('../fonts/Inter-Italic-Variable.woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url('../fonts/InstrumentSerif-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url('../fonts/InstrumentSerif-Italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Geist Mono'; src: url('../fonts/GeistMono-Variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Doto'; src: url('../fonts/Doto-Variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+:root, [data-theme="light"] {
+  --bg-page: #e9e9e6;
+  --card-fill: rgba(255,255,255,0.58);
+  --card-stroke: #ffffff;
+  --tile-fill: rgba(255,255,255,0.72);
+  --glow-lime: #e4f59a;
+  --glow-peach: #ffd9c2;
+  --bg-card: #ffffff;
+  --bg-subtle: #f7f7f5;
+  --bg-strong: #dededa;
+  --line: #e6e6e2;
+  --line-strong: #d4d4cf;
+  --ink: #161618;
+  --ink-muted: #6b6b72;
+  --ink-faint: #8c8c93;
+  --on-ink: #ffffff;
+  --orange: #ff6b1a;
+  --orange-ink: #c2410c;
+  --orange-soft: #fff0e6;
+  --lime: #d6f25c;
+  --lime-soft: #f3fbd3;
+  --green: #34c759;
+  --green-ink: #15803d;
+  --green-soft: #e8f8ec;
+  --purple: #8b5cf6;
+  --purple-ink: #6d28d9;
+  --purple-soft: #f1ecff;
+  --blue: #3b82f6;
+  --blue-ink: #1d4ed8;
+  --blue-soft: #eaf2ff;
+  --red: #ef4444;
+  --red-ink: #b91c1c;
+  --red-soft: #fdecec;
+  --grad-green-a: #d8ee6f;
+  --grad-green-b: #8fd65a;
+  --grad-green-c: #2fa84a;
+  --grad-orange-a: #cbc3dc;
+  --grad-orange-b: #ff9a4d;
+  --grad-orange-c: #ff5c14;
+  --on-gradient: #ffffff;
+  --rail-active: #ffffff;
+  --rail-icon: #4b4b52;
+  --shadow-card: inset 0 1px 0 rgba(255,255,255,0.9), 0 1px 2px rgba(17,17,19,0.04), 0 12px 32px rgba(17,17,19,0.06);
+  --shadow-lift: inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 6px rgba(17,17,19,0.05), 0 24px 48px rgba(17,17,19,0.10);
+}
+[data-theme="dark"] {
+  --bg-page: #121212;
+  --card-fill: rgba(255,255,255,0.04);
+  --card-stroke: rgba(255,255,255,0.08);
+  --tile-fill: rgba(255,255,255,0.05);
+  --glow-lime: #1c230e;
+  --glow-peach: #2a190c;
+  --bg-card: #1d1d1d;
+  --bg-subtle: #252525;
+  --bg-strong: #2e2e2e;
+  --line: #2f2f2f;
+  --line-strong: #3d3d3d;
+  --ink: #f2f2ef;
+  --ink-muted: #a1a1a7;
+  --ink-faint: #77777d;
+  --on-ink: #111113;
+  --orange: #ff7a2e;
+  --orange-ink: #ffa06a;
+  --orange-soft: #3a2214;
+  --lime: #c9ec3f;
+  --lime-soft: #2a3311;
+  --green: #3ddc6a;
+  --green-ink: #6ee79a;
+  --green-soft: #14301d;
+  --purple: #a383ff;
+  --purple-ink: #c4b0ff;
+  --purple-soft: #271d42;
+  --blue: #5b9bff;
+  --blue-ink: #a8c8ff;
+  --blue-soft: #16253f;
+  --red: #ff5f5f;
+  --red-ink: #ffa3a3;
+  --red-soft: #3a1818;
+  --grad-green-a: #c9e35a;
+  --grad-green-b: #7fca4f;
+  --grad-green-c: #249142;
+  --grad-orange-a: #b7aecb;
+  --grad-orange-b: #ff8f43;
+  --grad-orange-c: #f04f0c;
+  --on-gradient: #ffffff;
+  --rail-active: rgba(255,255,255,0.08);
+  --rail-icon: #9d9da3;
+  --shadow-card: inset 0 1px 0 rgba(255,255,255,0.05), 0 12px 32px rgba(0,0,0,0.35);
+  --shadow-lift: inset 0 1px 0 rgba(255,255,255,0.06), 0 24px 48px rgba(0,0,0,0.5);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 22px;
+  --space-6: 26px;
+  --space-8: 36px;
+  --radius-sm: 14px;
+  --radius-md: 16px;
+  --radius-tile: 24px;
+  --radius-lg: 38px;
+  --radius-xl: 46px;
+  --radius-pill: 999px;
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-pixel: Doto, "Geist Mono", monospace;
+}
