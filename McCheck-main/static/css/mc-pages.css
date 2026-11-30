@@ -17,7 +17,7 @@
 .page-hero h1 .mc-serif { font-size: 1.1em; }
 .page-hero p { margin: 10px 0 0; font-size: 15px; line-height: 22px; color: var(--ink-muted); max-width: 480px; }
 .page-hero-side { display: flex; align-items: center; gap: 10px; flex: none; }
-.hero-count { display: inline-flex; align-items: center; height: 29px; padding: 0 12px; border-radius: var(--radius-pill); background: var(--tile-fill); border: 1.5px solid var(--card-stroke); box-shadow: var(--shadow-card); font-size: 13px; color: var(--ink-muted); }
+.hero-count { white-space: nowrap; display: inline-flex; align-items: center; height: 29px; padding: 0 12px; border-radius: var(--radius-pill); background: var(--tile-fill); border: 1.5px solid var(--card-stroke); box-shadow: var(--shadow-card); font-size: 13px; color: var(--ink-muted); }
 .hero-count:empty { display: none; }
 
 /* ---------- filters ---------- */
@@ -59,6 +59,8 @@
 .empty-title { font-size: 16px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
 
 @media (max-width: 760px) {
+  .page-hero-img { display: none; }
+  .page-hero-meta { flex-wrap: wrap; }
   .page-hero { flex-direction: column; align-items: flex-start; min-height: 0; padding: 24px; }
   .page-hero h1 { font-size: 32px; line-height: 38px; }
 }

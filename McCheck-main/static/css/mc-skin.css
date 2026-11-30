@@ -48,7 +48,7 @@ html body .content :is(.field input, .acc-field input, .note-form input, .note-f
 html body .content .note-form textarea { font-family: var(--font-sans); padding: 14px 18px; border-radius: 22px; border: 1.5px solid var(--card-stroke); background: var(--tile-fill); color: var(--ink); font-size: 13.5px; outline: none; }
 html body .content :is(.field input, .acc-field input, .note-form input, .note-form select, .note-form textarea, .pu-inputs input, .search-box, .setting-row select, .acc-form input):focus { background-color: var(--bg-card); border-color: var(--card-stroke); box-shadow: 0 0 0 4px var(--orange-soft); }
 html body .content :is(.note-form select, .setting-row select) { appearance: none; -webkit-appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6b72' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 17px center; background-size: 15px; }
-html body .content .search-box { padding-left: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238c8c93' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 17px center; background-size: 16px; min-width: 260px; }
+html body .content input.search-box { padding-left: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238c8c93' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 17px center; background-size: 16px; min-width: 260px; }
 html body .content input[type="date"] { font-family: var(--font-mono); font-size: 12.5px; }
 html body .content .toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 22px 24px; border-bottom: 1px solid var(--line); background: none; }
 
@@ -73,7 +73,7 @@ html body .content table th { position: sticky; top: 0; z-index: 1; text-align: 
 html body .content table td { padding: 13px 16px; border-bottom: 1px solid var(--line); color: var(--ink); font-size: 13.5px; vertical-align: middle; background: transparent; }
 html body .content table tbody tr:hover td { background: var(--tile-fill); }
 html body .content table tr:last-child td { border-bottom: none; }
-html body .content .mc-cell { font-family: var(--font-mono); font-size: 12.5px; white-space: nowrap; }
+html body .content .mc-cell, html body .content table td.mc-cell { font-family: var(--font-mono); font-size: 12.5px; font-weight: 400; white-space: nowrap; }
 html body .content .carrier-name { font-weight: 500; }
 html body .content .fmcsa-link { color: var(--blue-ink); text-decoration: none; font-weight: 500; }
 html body .content input.rowcheck, html body .content input[type="checkbox"] { accent-color: var(--ink); width: 16px; height: 16px; }
@@ -113,3 +113,41 @@ html body .content .top-actions { margin: 0; }
 /* dashboard + qualified already use the new components: keep their own look */
 html body .content .dash .stat { background: var(--card-fill); box-shadow: var(--shadow-card); border-radius: 24px; padding: 16px 18px; }
 html body .content .dash .log-scroll { margin: 0; }
+
+/* icons that replaced emoji */
+html body .content :is(.d-btn, .btn, .save-btn, .action-icon) svg { width: 16px; height: 16px; flex: none; }
+html body .content .empty-icon svg { width: 24px; height: 24px; }
+html body .content .mc-dot-i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
+html body .content :is(.help-title, .acc-choice) svg { width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; }
+html body .content .acc-choice { display: inline-flex; align-items: center; gap: 4px; }
+html body .content .fav-star svg { display: block; }
+
+/* reports */
+html body .content .reports-page > *, html body .content .saved-page > *, html body .content .history-page > *, html body .content .error-page > *, html body .content .notes-page > *, html body .content .pickup-page > *, html body .content .settings-page > *, html body .content .about-page > * { margin-top: 0; margin-bottom: 0; }
+html body .content .rpt-grid { gap: 12px; }
+html body .content .bar-track { height: 10px; border-radius: 999px; background: var(--bg-strong); overflow: hidden; }
+html body .content .bar-fill { border-radius: 999px; }
+html body .content .bar-label { color: var(--ink); font-size: 13px; }
+html body .content .bar-value { color: var(--ink-muted); font-family: var(--font-mono); font-size: 12px; }
+
+/* carrier detail */
+html body .content .detail-grid { gap: var(--space-5); }
+html body .content .unavailable-note { border-radius: 16px; background: var(--orange-soft); border: none; color: var(--orange-ink); font-size: 12.5px; line-height: 18px; padding: 10px 14px; }
+html body .content .doc-row { border-radius: 18px; background: var(--tile-fill); border: 1.5px solid var(--card-stroke); }
+html body .content .back-link { font-size: 13px; margin-bottom: 14px; display: inline-flex; }
+html body .content .doc-actions .btn { height: 32px; padding: 0 12px; font-size: 12.5px; }
+html body .content .detail-grid > div:not(.card) { display: flex; flex-direction: column; gap: var(--space-5); }
+html body .content .detail-grid > div:not(.card) > .card { margin: 0; }
+html body .content .kv-row .v { font-weight: 500; }
+html body .content .detail-grid + .card, html body .content .detail-grid ~ .card { margin-top: var(--space-5); }
+
+@media (max-width: 760px) {
+  html body .content .toolbar { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; }
+  html body .content .toolbar input.search-box { height: 44px !important; }
+  html body .content .toolbar > .d-btn { flex: 1 1 auto; }
+  html body .content .toolbar input.search-box { flex: 1 1 100%; min-width: 0; width: 100%; }
+  html body .content .toolbar .toolbar-spacer { display: none; }
+  html body .content .results-top { flex-wrap: wrap; }
+  html body .content .stats { grid-template-columns: 1fr 1fr !important; }
+  html body .content .detail-grid { grid-template-columns: 1fr; }
+}

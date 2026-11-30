@@ -95,7 +95,7 @@
 
     <div id="resultsWrap">
       <div class="empty-state">
-        <div class="empty-icon">✓</div>
+        <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
         <div class="empty-title">No qualified carriers yet</div>
         <div>Run a scan from the Dashboard to see qualified carriers here.</div>
       </div>
@@ -528,7 +528,7 @@ function render() {
     wrap.innerHTML = `
       <div class="empty-state">
 
-        <div class="empty-icon">✓</div>
+        <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
 
         <div class="empty-title">
           No qualified carriers found
@@ -613,7 +613,7 @@ function render() {
             onclick="toggleSave(${Number(r.mc_number)})"
             title="${isSaved ? 'Remove from saved' : 'Save carrier'}"
           >
-            ${isSaved ? '★' : '☆'}
+            ${isSaved ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 3.2l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.5l-5.4 2.9 1.2-5.9L3.4 9.4l6-.7z"/></svg>' : '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.5l-5.4 2.9 1.2-5.9L3.4 9.4l6-.7z"/></svg>'}
           </span>
 
         </td>

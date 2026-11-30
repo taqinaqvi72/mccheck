@@ -106,7 +106,10 @@
   .stats { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 640px) {
-  .dash-top, .stats, .scan-controls { grid-template-columns: 1fr 1fr; }
+  .dash-top, .scan-controls { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .scan-head .mc-eyebrow { display: none; }
+  .mc-metric { min-height: 220px; }
   .dash-greet { flex-direction: column; align-items: flex-start; }
   .dash-greet h1 { font-size: 32px; line-height: 38px; }
   .dash-greet p { text-align: left; }
