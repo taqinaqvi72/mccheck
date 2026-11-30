@@ -145,7 +145,8 @@ body { font-family: var(--font-sans); background: var(--bg-page); color: var(--i
 .visual-bg.has-img .orb { display: none; }
 @keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.08) translate(-1%, -1%); } }
 .visual:has(.has-img)::after { background: linear-gradient(180deg, rgba(10,10,12,.28) 0%, rgba(10,10,12,0) 22%, rgba(10,10,12,0) 48%, rgba(10,10,12,.78) 100%); }
-[data-theme="dark"] .visual-bg.has-img { filter: brightness(.82); }
+.visual-bg.has-img { background-image: var(--img-light); }
+[data-theme="dark"] .visual-bg.has-img { background-image: var(--img-dark); }
 .visual-bg .orb { position: absolute; border-radius: 50%; filter: blur(60px); animation: mc-float 14s ease-in-out infinite; }
 .visual-bg .o1 { width: 420px; height: 420px; left: -80px; top: -100px; background: #c9ec3f; opacity: .55; }
 .visual-bg .o2 { width: 380px; height: 380px; right: -120px; bottom: 10%; background: #ff7a2e; opacity: .55; animation-delay: -5s; }
@@ -326,7 +327,7 @@ body { font-family: var(--font-sans); background: var(--bg-page); color: var(--i
 
   <!-- ================= RIGHT: VISUAL ================= -->
   <aside class="visual" aria-hidden="true">
-    <div class="visual-bg has-img" id="visualBg" style="background-image:url('{{ url_for('static', filename='hero/login.webp') }}')"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
+    <div class="visual-bg has-img" id="visualBg" style="--img-light:url('{{ url_for('static', filename='hero/login.webp') }}'); --img-dark:url('{{ url_for('static', filename='hero/login-dark.webp') }}')"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
     <div class="visual-top">
       <span class="glass-pill"><i></i>FMCSA live</span>
       <span class="glass-pill">Built for dispatchers</span>
