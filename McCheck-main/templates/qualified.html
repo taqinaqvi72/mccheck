@@ -49,7 +49,7 @@
 
   <!-- HERO -->
   <section class="page-hero has-img mc-enter">
-    <div class="page-hero-img" style="background-image:url('{{ url_for('static', filename='hero/truck-wide.webp') }}')"></div>
+    <div class="page-hero-img" style="--hero-light:url('{{ url_for('static', filename='hero/truck-wide.webp') }}'); --hero-dark:url('{{ url_for('static', filename='hero/truck-wide-dark.webp') }}')"></div>
     <div class="page-hero-text">
       <div class="page-hero-meta"><span class="mc-eyebrow is-chip">Latest scan · matches your filters</span><span class="hero-count" id="qCount"></span></div>
       <h1>Your <span class="mc-serif">qualified</span> carriers</h1>

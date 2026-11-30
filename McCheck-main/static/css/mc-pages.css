@@ -6,7 +6,8 @@
 .page-hero::before { content: ""; position: absolute; z-index: -1; width: 420px; height: 300px; right: -60px; top: -120px; border-radius: 50%; background: var(--glow-lime); filter: blur(70px); opacity: .9; }
 .page-hero.has-img { min-height: 210px; }
 .page-hero-img { position: absolute; z-index: -1; inset: 0; background-repeat: no-repeat; background-size: auto 100%; background-position: right center; -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 42%, #000 72%); mask-image: linear-gradient(90deg, transparent 0%, transparent 42%, #000 72%); }
-[data-theme="dark"] .page-hero-img { filter: brightness(.42) saturate(.7); }
+.page-hero-img { background-image: var(--hero-light); }
+[data-theme="dark"] .page-hero-img { background-image: var(--hero-dark, var(--hero-light)); }
 .page-hero.has-img::before { display: none; }
 .page-hero-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
 .page-hero-meta .mc-eyebrow { margin-bottom: 0; }
