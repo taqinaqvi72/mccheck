@@ -215,6 +215,10 @@ def _seed_default_users():
     silently skip the row on a violation of ANY unique constraint on the
     table, covering both username and email at once.
     """
+    # Demo/default accounts are OPT-IN now: they used weak passwords and must
+    # never be created in production. Set SEED_DEFAULT_USERS=1 only for local dev.
+    if os.environ.get("SEED_DEFAULT_USERS") != "1":
+        return
     conn = get_conn()
     defaults = [
         ("Demo", "demo@gmail.com", generate_password_hash("demo@123"), "demo", False),

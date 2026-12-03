@@ -59,6 +59,7 @@ import functools
 import io
 import os
 import random
+import secrets
 import re
 import threading
 import time
@@ -82,7 +83,17 @@ except ImportError:
     HTML_PARSER = "html.parser"
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("SECRET_KEY", "dev-only-change-this-in-production")
+_secret = os.environ.get("SECRET_KEY")
+if not _secret:
+    # Never fall back to a known default (anyone could forge login cookies).
+    # A random key is safe, but sessions reset on every restart, so set
+    # SECRET_KEY in your host's environment settings.
+    _secret = secrets.token_hex(32)
+    print("[security] SECRET_KEY is not set - using a temporary random key. Set SECRET_KEY in production.")
+app.secret_key = _secret
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_SECURE"] = os.environ.get("SESSION_COOKIE_SECURE", "1") != "0"
 
 # "Remember me" support.
 app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=30)
@@ -151,72 +162,27 @@ def _send_admin_otp_email(subject, html):
 
 db.init_db()
 
-# Rotating proxies. Each proxy: (host, port, user, pass, scheme)
-# A new Webshare account = append its rows below (grouped by "user").
-#
-# SECURITY NOTE: these credentials are in plain text and were shared in a
-# chat. Rotate them in Webshare and move them to environment variables.
-PROXIES = [
+# Rotating proxies are read from the PROXIES environment variable (never
+# hard-code credentials in the repo). One proxy per line (or separated by
+# commas/semicolons), format:  host:port:user:password[:scheme]
+# Example:  PROXIES="1.2.3.4:8080:myuser:mypass"
+def _load_proxies():
+    raw = os.environ.get("PROXIES", "")
+    out = []
+    for item in re.split(r"[\n,;]+", raw):
+        item = item.strip()
+        if not item:
+            continue
+        parts = item.split(":")
+        if len(parts) < 4:
+            continue
+        host, port, user, pwd = parts[0], parts[1], parts[2], parts[3]
+        scheme = parts[4] if len(parts) > 4 else "http"
+        out.append((host, port, user, pwd, scheme))
+    return out
 
-    # acc 1 (usa)
-    ("31.59.20.176", "6754", "olkeghlt", "an5xy7l0kjcp", "http"),
-    ("45.38.107.97", "6014", "olkeghlt", "an5xy7l0kjcp", "http"),
-    ("198.105.121.200", "6462", "olkeghlt", "an5xy7l0kjcp", "http"),
-    ("198.23.243.226", "6361", "olkeghlt", "an5xy7l0kjcp", "http"),
-    ("38.154.185.97", "6370", "olkeghlt", "an5xy7l0kjcp", "http"),
-    ("191.96.254.138", "6185", "olkeghlt", "an5xy7l0kjcp", "http"),
 
-    # acc 2 (taqinaqvi0377)
-    ("31.59.20.176", "6754", "ktgrlvyr", "svo2ci5t400v", "http"),
-    ("45.38.107.97", "6014", "ktgrlvyr", "svo2ci5t400v", "http"),
-    ("198.105.121.200", "6462", "ktgrlvyr", "svo2ci5t400v", "http"),
-    ("198.23.243.226", "6361", "ktgrlvyr", "svo2ci5t400v", "http"),
-    ("38.154.185.97", "6370", "ktgrlvyr", "svo2ci5t400v", "http"),
-    ("191.96.254.138", "6185", "ktgrlvyr", "svo2ci5t400v", "http"),
-
-    # acc 4 (giftshopacc)
-    ("31.59.20.176", "6754", "qzvtstau", "r8kz3itfpupb", "http"),
-    ("45.38.107.97", "6014", "qzvtstau", "r8kz3itfpupb", "http"),
-    ("198.105.121.200", "6462", "qzvtstau", "r8kz3itfpupb", "http"),
-    ("198.23.243.226", "6361", "qzvtstau", "r8kz3itfpupb", "http"),
-    ("38.154.185.97", "6370", "qzvtstau", "r8kz3itfpupb", "http"),
-    ("191.96.254.138", "6185", "qzvtstau", "r8kz3itfpupb", "http"),
-
-    # acc 6 (haidi 2)
-    ("45.38.107.97", "6014", "ycyhvogd", "hylxzkdt21ut", "http"),
-    ("198.23.243.226", "6361", "ycyhvogd", "hylxzkdt21ut", "http"),
-    ("38.154.185.97", "6370", "ycyhvogd", "hylxzkdt21ut", "http"),
-    ("191.96.254.138", "6185", "ycyhvogd", "hylxzkdt21ut", "http"),
-    ("198.46.161.42", "5092", "ycyhvogd", "hylxzkdt21ut", "http"),
-    ("104.164.49.38", "7693", "ycyhvogd", "hylxzkdt21ut", "http"),
-    ("23.26.71.145", "5628", "ycyhvogd", "hylxzkdt21ut", "http"),
-
-    # Webshare account 3 - taqinaqvi072
-    ("31.59.20.176", "6754", "nwjtmabu", "5j1948uorumx", "http"),
-    ("45.38.107.97", "6014", "nwjtmabu", "5j1948uorumx", "http"),
-    ("198.105.121.200", "6462", "nwjtmabu", "5j1948uorumx", "http"),
-    ("198.23.243.226", "6361", "nwjtmabu", "5j1948uorumx", "http"),
-    ("38.154.185.97", "6370", "nwjtmabu", "5j1948uorumx", "http"),
-    ("191.96.254.138", "6185", "nwjtmabu", "5j1948uorumx", "http"),
-     # acc 7 (new nova)
-    ("45.38.107.97", "6014", "ghaqpbkg", "bfh2kw7ncypz", "http"),
-    ("198.23.243.226", "6361", "ghaqpbkg", "bfh2kw7ncypz", "http"),
-    ("38.154.185.97", "6370", "ghaqpbkg", "bfh2kw7ncypz", "http"),
-    ("191.96.254.138", "6185", "ghaqpbkg", "bfh2kw7ncypz", "http"),
-    ("198.46.161.42", "5092", "ghaqpbkg", "bfh2kw7ncypz", "http"),
-    ("104.164.49.38", "7693", "ghaqpbkg", "bfh2kw7ncypz", "http"),
-    ("23.26.71.145", "5628", "ghaqpbkg", "bfh2kw7ncypz", "http"),
-
-    # acc 8 (hadi acc)
-    ("45.38.107.97", "6014", "yszhuvwj", "8036ri255adr", "http"),
-    ("198.23.243.226", "6361", "yszhuvwj", "8036ri255adr", "http"),
-    ("38.154.185.97", "6370", "yszhuvwj", "8036ri255adr", "http"),
-    ("191.96.254.138", "6185", "yszhuvwj", "8036ri255adr", "http"),
-    ("198.46.161.42", "5092", "yszhuvwj", "8036ri255adr", "http"),
-    ("104.164.49.38", "7693", "yszhuvwj", "8036ri255adr", "http"),
-    ("23.26.71.145", "5628", "yszhuvwj", "8036ri255adr", "http"),
-
-]
+PROXIES = _load_proxies()
 _proxy_index = [0]
 _proxy_lock = threading.Lock()
 
@@ -1343,11 +1309,39 @@ def worker(job_id, username, start_mc, end_mc):
     })
 
 
+# --- Simple in-memory login throttle (per account identifier) -----------------
+LOGIN_MAX_ATTEMPTS = 8
+LOGIN_WINDOW_SECONDS = 15 * 60
+_login_attempts = {}
+_login_lock = threading.Lock()
+
+
+def _login_key(identifier):
+    # Keyed by the account identifier only: the client IP header can be spoofed.
+    return identifier
+
+
+def _login_blocked(key):
+    now = time.time()
+    with _login_lock:
+        hits = [t for t in _login_attempts.get(key, []) if now - t < LOGIN_WINDOW_SECONDS]
+        _login_attempts[key] = hits
+        return len(hits) >= LOGIN_MAX_ATTEMPTS
+
+
+def _login_fail(key):
+    with _login_lock:
+        _login_attempts.setdefault(key, []).append(time.time())
+
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
     error = None
     if request.method == "POST":
         identifier = (request.form.get("identifier") or "").strip().lower()
+        _lk = _login_key(identifier)
+        if _login_blocked(_lk):
+            return render_template("login.html", error="Too many attempts. Please wait 15 minutes and try again."), 429
         password = request.form.get("password") or ""
         remember = request.form.get("remember")
         user = db.find_user_by_identifier(identifier)
@@ -1358,6 +1352,7 @@ def login():
             session.permanent = bool(remember)
             db.ensure_user_rows(user["username"])
             return redirect(url_for("dashboard"))
+        _login_fail(_lk)
         error = "Invalid email/username or password"
     return render_template("login.html", error=error)
 
@@ -1379,7 +1374,7 @@ def signup_send_otp():
         wait = int(OTP_RESEND_COOLDOWN_SECONDS - (now - existing["last_sent"]))
         return jsonify({"error": f"Please wait {wait}s before requesting another code"}), 429
 
-    otp = f"{random.randint(0, 999999):06d}"
+    otp = f"{secrets.randbelow(1000000):06d}"
     otp_hash = generate_password_hash(otp)
     db.upsert_otp(email, otp_hash, now + OTP_TTL_SECONDS, now)
 
@@ -1466,7 +1461,7 @@ def forgot_password_send_otp():
         wait = int(RESET_OTP_RESEND_COOLDOWN_SECONDS - (now - existing["last_sent"]))
         return jsonify({"error": f"Please wait {wait}s before requesting another code"}), 429
 
-    otp = f"{random.randint(0, 999999):06d}"
+    otp = f"{secrets.randbelow(1000000):06d}"
     otp_hash = generate_password_hash(otp)
     db.upsert_reset_otp(username, otp_hash, now + RESET_OTP_TTL_SECONDS, now)
 

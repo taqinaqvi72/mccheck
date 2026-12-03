@@ -517,6 +517,13 @@ html[data-theme="dark"] .notes-hero {
 
 {% block extra_script %}
 <script>
+function escapeHtml(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+
 
 const params = new URLSearchParams(window.location.search);
 
@@ -619,24 +626,24 @@ async function loadNotes() {
     <div class="note-card">
 
       <div class="top">
-        <span class="mc">MC-${n.mc_number}</span>
+        <span class="mc">MC-${escapeHtml(n.mc_number)}</span>
         <span
           class="action-icon danger"
-          onclick="deleteNote('${n.id}')"
+          onclick="deleteNote('${escapeHtml(n.id)}')"
         >
           Delete
         </span>
       </div>
 
-      <div class="title">${n.title}</div>
+      <div class="title">${escapeHtml(n.title)}</div>
 
-      <div class="body">${n.body || ''}</div>
+      <div class="body">${escapeHtml(n.body || '')}</div>
 
       <div class="meta">
         ${priorityBadge(n.priority)}
-        ${n.tags ? `<span>${n.tags}</span>` : ''}
-        ${n.reminder_date ? `<span>⏰ ${n.reminder_date}</span>` : ''}
-        <span style="margin-left:auto;">${n.created}</span>
+        ${n.tags ? `<span>${escapeHtml(n.tags)}</span>` : ''}
+        ${n.reminder_date ? `<span>⏰ ${escapeHtml(n.reminder_date)}</span>` : ''}
+        <span style="margin-left:auto;">${escapeHtml(n.created)}</span>
       </div>
 
     </div>

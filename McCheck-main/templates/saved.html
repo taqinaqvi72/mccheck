@@ -504,6 +504,13 @@ input[type="checkbox"] {
 
 {% block extra_script %}
 <script>
+function escapeHtml(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+
 
 let savedList = [];
 
@@ -609,35 +616,35 @@ function render() {
       <tr>
 
         <td>
-          <input type="checkbox" class="rowcheck" data-mc="${r.mc_number}">
+          <input type="checkbox" class="rowcheck" data-mc="${escapeHtml(r.mc_number)}">
         </td>
 
         <td class="mc-cell">
-          MC-${r.mc_number}
+          MC-${escapeHtml(r.mc_number)}
         </td>
 
         <td class="carrier-name">
-          ${r.legal_name || '—'}
+          ${escapeHtml(r.legal_name || '—')}
         </td>
 
         <td>
-          ${r.state || '—'}
+          ${escapeHtml(r.state || '—')}
         </td>
 
         <td class="mc-cell">
-          ${r.phone || '—'}
+          ${escapeHtml(r.phone || '—')}
         </td>
 
         <td style="color:var(--muted)">
-          ${r.cargo_carried || '—'}
+          ${escapeHtml(r.cargo_carried || '—')}
         </td>
 
         <td>
-          ${r.power_units ?? '—'}
+          ${escapeHtml(r.power_units ?? '—')}
         </td>
 
         <td class="mc-cell" style="color:var(--muted)">
-          ${r.saved_date || '—'}
+          ${escapeHtml(r.saved_date || '—')}
         </td>
 
         <td>
@@ -646,14 +653,14 @@ function render() {
 
             <span
               class="action-icon"
-              onclick="window.location.href='/carrier/${r.mc_number}'"
+              onclick="window.location.href='/carrier/${encodeURIComponent(r.mc_number)}'"
             >
               View
             </span>
 
             <span
               class="action-icon danger"
-              onclick="removeOne(${r.mc_number})"
+              onclick="removeOne(${JSON.stringify(String(r.mc_number)).replace(/"/g, '&quot;')})"
             >
               Remove
             </span>

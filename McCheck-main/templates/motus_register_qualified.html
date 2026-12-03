@@ -71,6 +71,13 @@ html[data-theme="dark"] .log-scroll td { color: #c7d0db; }
 
 {% block extra_script %}
 <script>
+function escapeHtml(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+
 async function loadRegQualified() {
   const wrap = document.getElementById('regQualifiedWrap');
   try {
@@ -91,11 +98,11 @@ async function loadRegQualified() {
     for (const e of rows) {
       html += `<tr>
         <td>${e.mc_number}</td>
-        <td>${e.legal_name || e.motus_raw || '—'}</td>
-        <td>${e.phone || '—'}</td>
+        <td>${escapeHtml(e.legal_name || e.motus_raw || '—')}</td>
+        <td>${escapeHtml(e.phone || '—')}</td>
         <td>${[e.city, e.state].filter(Boolean).join(', ') || '—'}</td>
         <td>${e.power_units ?? '—'}</td>
-        <td>${e.cargo_carried || '—'}</td>
+        <td>${escapeHtml(e.cargo_carried || '—')}</td>
         <td>${e.authority_status || '—'}</td>
         <td><button class="d-btn save-btn" onclick='saveRegCarrier(${JSON.stringify(e)})'>Save</button></td>
       </tr>`;
