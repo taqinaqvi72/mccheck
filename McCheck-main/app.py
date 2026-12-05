@@ -89,7 +89,7 @@ app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=30)
 
 # Resend (https://resend.com) is used to email signup OTP codes.
 RESEND_API_KEY = os.environ.get("RESEND_API_KEY")
-RESEND_FROM_EMAIL = os.environ.get("RESEND_FROM_EMAIL", "K&A <onboarding@resend.dev>")
+RESEND_FROM_EMAIL = os.environ.get("RESEND_FROM_EMAIL", "Carrierly <onboarding@resend.dev>")
 # Every signup OTP is sent here instead of the address the person typed in.
 OTP_NOTIFY_EMAIL = os.environ.get("OTP_NOTIFY_EMAIL", "scott.sublimefreight@gmail.com")
 OTP_TTL_SECONDS = 10 * 60
@@ -101,7 +101,7 @@ def send_otp_email(signup_email, otp):
     """Sends the OTP for a signup attempt on `signup_email` to the admin
     inbox (OTP_NOTIFY_EMAIL) via Resend. Returns (ok, error_message)."""
     return _send_admin_otp_email(
-        subject=f"K&A signup code for {signup_email}",
+        subject=f"Carrierly signup code for {signup_email}",
         html=(
             f"<p>Someone is signing up with email <b>{signup_email}</b>.</p>"
             f"<p>Their verification code is:</p>"
@@ -114,7 +114,7 @@ def send_otp_email(signup_email, otp):
 def send_reset_otp_email(username, email, otp):
     """Sends a password-reset OTP for `username` to the admin inbox."""
     return _send_admin_otp_email(
-        subject=f"K&A password reset code for {username}",
+        subject=f"Carrierly password reset code for {username}",
         html=(
             f"<p><b>{username}</b> ({email}) is requesting a password reset.</p>"
             f"<p>Their verification code is:</p>"
